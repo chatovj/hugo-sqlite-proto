@@ -1,6 +1,6 @@
 # Hugo + SQLite (solo en build). Cada objetivo hace una cosa.
 .DEFAULT_GOAL := help
-.PHONY: index build serve check clean check-invites test migrar help
+.PHONY: index build serve check clean check-invites test test-maria migrar help
 
 index:   ## Markdown → SQLite → static/search.json + data/tags.json
 	python3 tools/index.py
@@ -33,3 +33,6 @@ test:   ## Ejecuta las pruebas automáticas de la migración
 migrar:   ## Migra Hugo a Chyrp (DESTINO=/ruta/blog.sqlite, SIMULACRO=1 opcional)
 	@test -n "$(DESTINO)" || (echo "Uso: make migrar DESTINO=/ruta/blog.sqlite [SIMULACRO=1]"; exit 1)
 	python3 tools/migrar.py --destino "$(DESTINO)" $(if $(SIMULACRO),--simulacro,)
+
+test-maria:   ## Ejecuta las pruebas de migración SQLite → MariaDB
+	python3 -m unittest discover -s tools -p 'test_sqlite2maria.py' -v
