@@ -144,4 +144,30 @@ git log --format='%h %ad %s' --date=iso | head -20
 - ¿Has pensado en usar `git` desde la terminal para hacer los cambios... a lo Pro? ;-)
 ```
 
-"Recuerda ... KISS!" :-)
+---
+
+# P1.3 — Migración de SQLite a MariaDB
+
+Esta rama (`mariadb`) contiene las herramientas y pruebas para generar
+un volcado SQL compatible con MariaDB a partir de una base de datos SQLite.
+
+## Archivos añadidos
+
+- `tools/sqlite2maria.py`: conversor de SQLite a SQL compatible con MariaDB.
+- `tools/test_sqlite2maria.py`: pruebas automáticas del conversor.
+
+## Ejecutar las pruebas
+
+Desde la raíz del proyecto, ejecutar `make test-maria`.
+
+También se pueden ejecutar directamente con Python:
+
+`python3 -m unittest discover -s tools -p 'test_sqlite2maria.py' -v`
+
+Las pruebas comprueban identificadores, literales, valores nulos,
+codificación Unicode, inserciones por lotes y generación del volcado.
+
+## Rama de entrega
+
+El trabajo de P1.3 se desarrolla en la rama `mariadb`, manteniendo
+separadas las ramas anteriores.
